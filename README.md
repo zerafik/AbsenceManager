@@ -1,326 +1,128 @@
-# 📱 Absence Manager - Student Absence Tracking App
+# 📱 Absence Manager
+
+Application mobile React Native pour gérer les absences des étudiants et professeurs avec synchronisation en temps réel via Firebase.
 
 ![Status](https://img.shields.io/badge/Status-Production%20Ready-brightgreen)
 ![Version](https://img.shields.io/badge/Version-1.0.0-blue)
-![Platform](https://img.shields.io/badge/Platform-React%20Native-informational)
-![License](https://img.shields.io/badge/License-MIT-green)
+![Platform](https://img.shields.io/badge/Platform-React%20Native%2BExpo-informational)
 
-## 🎯 Overview
+## ✨ Fonctionnalités principales
 
-**Absence Manager** is a modern mobile application built with React Native and Expo that enables students to manage their absence records with real-time synchronization using Firebase.
-
-### Key Features
-✨ **Real-time Firestore Sync** - Instant data updates  
-✨ **Secure Firebase Auth** - Email/password authentication  
-✨ **Stack + Tab Navigation** - Clean, intuitive UI  
-✨ **Full CRUD Support** - Create, Read, Update, Delete absences  
-✨ **Offline Ready** - AsyncStorage persistence  
-✨ **Cross-platform** - iOS and Android support  
+- ✅ Gestion complète des absences (CRUD)
+- ✅ Authentification sécurisée (Firebase Auth)
+- ✅ Synchronisation en temps réel (Firestore)
+- ✅ 3 rôles: Étudiant, Professeur, Administrateur
+- ✅ Interface intuitive avec navigation Tab + Stack
+- ✅ Sauvegarde hors ligne (AsyncStorage)
+- ✅ Support iOS & Android
 
 ---
 
-## 🚀 Quick Start (< 1 minute)
+## 🚀 Démarrage rapide
 
-### Prerequisites
+### Prérequis
 - Node.js 16+
-- Firebase project (free tier OK)
-- Expo Go app (on phone) or iOS/Android emulator
+- Firebase project
+- Expo Go app ou émulateur
 
-### Installation
+### Installation et lancement
+
 ```bash
-# Clone or extract project
+# Cloner le projet
+git clone <url>
 cd AbsenceManager
 
-# Install dependencies
+# Installer les dépendances
 npm install
 
-# Start development server
+# Démarrer le serveur
 npm start
 
-# Scan QR code with phone camera or Expo Go
+# Scanner le QR code avec Expo Go
 ```
-
-### First Test
-```
-1. Tap "S'inscrire" (Register)
-2. Email: test@example.com | Password: Test123456
-3. Login with same credentials
-4. Tap "Ajouter" → Add absence
-5. View in "Absences" tab
-```
-
-**That's it!** 🎉 Your app is ready to use.
 
 ---
 
-## 📚 Documentation
+## 📱 Navigation et Écrans
 
-Complete documentation is provided in the project:
+### Tabs principaux
+| Tab | Écran | Fonction |
+|-----|-------|----------|
+| 📋 Absences | AbsencesScreenV2 | Voir mes absences |
+| ➕ Ajouter | AddAbsenceScreen | Déclarer une absence |
+| 👤 Profil | ProfileScreenV2 | Gérer mon profil |
 
-| Document | Purpose | Read Time |
-|----------|---------|-----------|
-| **QUICK_START.md** | 30-second overview | 1 min |
-| **COMPLETE_DOCUMENTATION.md** | Everything you need | 15 min |
-| **IMPLEMENTATION_GUIDE.md** | Detailed technical guide | 20 min |
-| **ARCHITECTURE.md** | System design & diagrams | 10 min |
-| **TESTING_GUIDE.md** | Step-by-step testing | 15 min |
-| **PROJECT_SUMMARY.md** | High-level overview | 5 min |
-
-**Start with**: [QUICK_START.md](QUICK_START.md) ⭐
+### Écrans d'authentification
+- **LoginScreen**: Connexion
+- **RegisterScreen**: Inscription avec attribution de rôle
 
 ---
 
-## 📱 App Structure
+## 🏗️ Structure du projet
 
-### Navigation
 ```
-┌─────────────────────────────────────┐
-│          App (Entry Point)           │
-├─────────────────────────────────────┤
-│  Conditional Auth State              │
-├─────────────────────────────────────┤
-│ NOT LOGGED IN      │  LOGGED IN      │
-├─────────────────────┼─────────────────┤
-│ • Login Screen      │  • Absences     │ ◀ Tab 1
-│ • Register Screen   │  • Add Absence  │ ◀ Tab 2
-│                     │  • Profile      │ ◀ Tab 3
-│                     │  • Edit Modal   │
-└─────────────────────┴─────────────────┘
+src/
+├── screens/           # 11 écrans React Native
+├── navigation/        # AppNavigator (gestion des routes)
+├── services/          # Firebase, Auth, Roles
+├── context/           # AuthContext (state global)
+├── hooks/             # useRole (détection du rôle)
+├── components/        # Header, Card, EmptyState
+└── utils/             # theme.js (design system)
 ```
-
-### Main Tabs
-| Tab | Screen | Features |
-|-----|--------|----------|
-| 📋 **Absences** | AbsencesScreen | Real-time list, Pull-to-refresh |
-| ➕ **Ajouter** | AddAbsenceScreen | Declare new absence |
-| 👤 **Profil** | ProfileScreen | User info, Logout |
 
 ---
 
-## 🔧 Tech Stack
+## 🔐 Fonctionnalités par rôle
 
-```
-Frontend          Backend           Tools
-├─ React Native   ├─ Firebase Auth  ├─ Expo CLI
-├─ Expo           ├─ Firestore DB   ├─ React Navigation
-├─ React Context  └─ Cloud Rules    └─ Material Icons
-├─ AsyncStorage   
-└─ Material Icons 
-```
+| Rôle | Fonction |
+|------|----------|
+| **Étudiant** | Voir ses absences, en déclarer |
+| **Professeur** | Voir ses absences, en déclarer, voir les absences déclarées |
+| **Admin** | Accès complet, gestion des utilisateurs |
 
-**Frameworks**: React Native + Expo  
+---
+
+## 🛠️ Stack technique
+
+**Frontend**: React Native + Expo  
 **Backend**: Firebase (Auth + Firestore)  
-**Navigation**: React Navigation (Stack + Tabs)  
 **State**: React Context API  
-**Language**: JavaScript (ES6+)  
+**Navigation**: React Navigation (Stack + Tabs)  
+**Design**: Material Design + Theme personnalisé  
+**Persistance**: AsyncStorage  
 
 ---
 
-## 📊 Project Status
+## 🗄️ Schéma Firestore
 
-### ✅ Completed
-- Stack + Tab navigation architecture
-- Firebase authentication (Email/Password)
-- User registration with role assignment
-- Firestore real-time listeners
-- Full CRUD operations for absences
-- User profile management
-- Logout functionality
-- AsyncStorage persistence
-- Error handling & validation
-- Material Design UI
+### Collections
 
-### ⚠️ Optional Enhancements
-- [ ] Admin dashboard
-- [ ] Professor absence marking
-- [ ] Approval workflow
-- [ ] Notifications
-- [ ] PDF export
-- [ ] User profile editing
-
----
-
-## 🗂️ Project Structure
-
-```
-AbsenceManager/
-├── 📄 App.js                    # Entry point
-├── 📄 package.json              # Dependencies
-├── 📚 Documentation/
-│   ├── 📄 QUICK_START.md
-│   ├── 📄 COMPLETE_DOCUMENTATION.md
-│   ├── 📄 IMPLEMENTATION_GUIDE.md
-│   ├── 📄 ARCHITECTURE.md
-│   ├── 📄 TESTING_GUIDE.md
-│   └── 📄 PROJECT_SUMMARY.md
-└── src/
-    ├── screens/                 # App screens
-    ├── navigation/              # Navigation config
-    ├── context/                 # State management
-    ├── services/                # Firebase & API
-    ├── components/              # Reusable components
-    └── utils/                   # Helpers & constants
-```
-
----
-
-## 🔐 Security
-
-### Authentication
-✅ Firebase Auth with email/password  
-✅ Secure credential storage  
-✅ Session persistence  
-✅ Protected logout  
-
-### Data Protection
-✅ Firestore security rules  
-✅ User-level access control  
-✅ Server-side validation  
-✅ No sensitive data in storage  
-
-### Privacy
-✅ Users see only their own data  
-✅ Passwords never transmitted  
-✅ Encrypted at rest  
-✅ HTTPS for all communications  
-
----
-
-## 🧪 Testing
-
-### Quick Test (5 minutes)
-```bash
-npm start
-# Scan QR code
-# Test: Register → Login → Add Absence → Edit → Delete → Logout
-```
-
-### Complete Test Suite
-See [TESTING_GUIDE.md](TESTING_GUIDE.md) for:
-- Unit tests (Auth, CRUD)
-- Integration tests (Multi-user, Real-time)
-- Firebase verification
-- Edge case handling
-
----
-
-## 📱 Compatibility
-
-| Platform | Support | Tested |
-|----------|---------|--------|
-| iOS | 12+ | ✅ |
-| Android | 5.0+ | ✅ |
-| Web (Expo) | Preview | ✅ |
-
----
-
-## 🚀 Deployment
-
-### Test Build
-```bash
-npm start
-```
-
-### Production Build (iOS)
-```bash
-eas build --platform ios
-eas submit --platform ios
-```
-
-### Production Build (Android)
-```bash
-eas build --platform android
-eas submit --platform android
-```
-
----
-
-## 🐛 Troubleshooting
-
-### Won't Start?
-```bash
-npm start --clear
-```
-
-### Blank Screen?
-- Check Firebase config in `src/services/firebase.js`
-- Verify internet connection
-- Clear app cache
-
-### Data Not Showing?
-- Check Firestore collections in Firebase Console
-- Verify security rules allow access
-- Pull-to-refresh the app
-
-### Login Issues?
-- Verify account exists in Firebase Auth
-- Check password is 6+ characters
-- Ensure email format is valid
-
-**See [COMPLETE_DOCUMENTATION.md](COMPLETE_DOCUMENTATION.md) for full troubleshooting**.
-
----
-
-## 📈 Performance
-
-- **Bundle Size**: Optimized for Expo
-- **Load Time**: < 5 seconds
-- **Auth Response**: < 1 second
-- **List Rendering**: 60 FPS smooth
-- **Real-time Sync**: < 500ms latency
-
----
-
-## 🔄 Firebase Setup
-
-### 1. Create Firebase Project
-Go to [firebase.google.com](https://firebase.google.com)
-1. Create new project
-2. Copy credentials
-
-### 2. Update Config
-Edit `src/services/firebase.js`:
-```javascript
-const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_AUTH_DOMAIN",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_STORAGE_BUCKET",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID"
-};
-```
-
-### 3. Enable Services
-- ✅ Authentication (Email/Password)
-- ✅ Firestore Database
-- ✅ Create collections: `users`, `absences`
-
-### 4. Set Security Rules
-Copy from [Firestore Rules](./src/services/firebase.js#L1) to your console.
-
----
-
-## 📝 Firestore Schema
-
-### users Collection
+**users**
 ```javascript
 {
-  name: string,
+  uid: string,
   email: string,
-  role: "student" | "prof" | "admin",
+  fullName: string,
+  matricule: string,
+  role: "etudiant" | "prof" | "admin",
   createdAt: timestamp
 }
 ```
 
-### absences Collection
+**absences**
 ```javascript
 {
+  id: string,
   userId: string,
-  email: string,
+  studentName: string,
+  absencePersonType: "etudiant" | "prof",
+  course: string,
   date: string,
+  startTime: string,  // HH:MM
+  endTime: string,    // HH:MM
   reason: string,
-  status: "pending" | "approved" | "rejected",
+  status: "non justifié" | "justifié" | "en attente",
   createdAt: timestamp,
   updatedAt: timestamp
 }
@@ -328,163 +130,46 @@ Copy from [Firestore Rules](./src/services/firebase.js#L1) to your console.
 
 ---
 
-## 🎨 Theming
+## 🧪 Utilisation basique
 
-### Colors
-```
-Primary:   #007AFF (Blue)
-Success:   #4CAF50 (Green)
-Warning:   #FFC107 (Amber)
-Error:     #F44336 (Red)
-Background: #FFFFFF (White)
-Light:     #F5F5F5 (Gray)
-```
+### 1. S'inscrire
+- Email et mot de passe
+- Sélectionner son rôle
+- Confirmer l'inscription
 
-### Typography
-- Headers: Bold 18-24pt
-- Body: Regular 14-16pt
-- Small: Regular 12pt
+### 2. Se connecter
+- Utiliser les mêmes identifiants
 
----
+### 3. Déclarer une absence
+- Aller à l'onglet "Ajouter"
+- Remplir le formulaire (date, heures, raison)
+- Soumettre
 
-## 📞 Support
+### 4. Gérer ses absences
+- Onglet "Absences" affiche la liste
+- Cliquer sur une absence pour modifier/supprimer
+- Modifier la date, heure de début/fin, statut
 
-### Documentation
-- 📖 [Complete Guide](COMPLETE_DOCUMENTATION.md)
-- 🚀 [Quick Start](QUICK_START.md)
-- 🏗️ [Architecture](ARCHITECTURE.md)
-- ✅ [Testing Guide](TESTING_GUIDE.md)
-
-### External Resources
-- [React Native Docs](https://reactnative.dev)
-- [Firebase Docs](https://firebase.google.com/docs)
-- [Expo Docs](https://docs.expo.dev)
+### 5. Voir le profil
+- Onglet "Profil"
+- Voir les infos
+- Se déconnecter
 
 ---
 
-## 📝 File Reference
+## 📝 Points importants
 
-### Core Files
-| File | Purpose | Status |
-|------|---------|--------|
-| App.js | Entry point | ✅ |
-| AppNavigator.js | Navigation | ✅ |
-| AuthContext.js | Auth state | ✅ |
-| firebase.js | Firebase config | ✅ |
+### Champs date/heure
+- **Date**: Format YYYY-MM-DD
+- **Heure de début**: Format HH:MM (ex: 08:30)
+- **Heure de fin**: Format HH:MM (ex: 09:30)
 
-### Screens
-| Screen | Tab | Status |
-|--------|-----|--------|
-| LoginScreen.js | Auth | ✅ |
-| RegisterScreen.js | Auth | ✅ |
-| AbsencesScreen.js | 📋 | ✅ |
-| AddAbsenceScreen.js | ➕ | ✅ |
-| ProfileScreen.js | 👤 | ✅ |
-| EditAbsenceScreen.js | Modal | ✅ |
+### Statuts d'absence
+- **Non justifié**: Absence déclarée sans raison
+- **Justifié**: Absence avec justification
+- **En attente**: En cours de traitement
 
----
-
-## ✨ Highlights
-
-### Why This App?
-🎯 **Purpose-built** for educational institutions  
-🎨 **Modern UI** with Material Design  
-⚡ **Real-time** Firebase sync  
-🔐 **Secure** with auth & rules  
-📱 **Cross-platform** iOS & Android  
-🚀 **Production-ready** code  
-📚 **Well-documented** with guides  
-
-### What Makes It Great?
-✨ No backend server needed  
-✨ Instant data synchronization  
-✨ Offline support ready  
-✨ Scalable architecture  
-✨ Easy to customize  
-✨ Free Firebase tier OK  
-
----
-
-## 🎓 Learning Resources
-
-Useful for understanding the codebase:
-- [React Hooks](https://react.dev/reference/react)
-- [React Context API](https://react.dev/reference/react/useContext)
-- [Firebase Authentication](https://firebase.google.com/docs/auth)
-- [Firestore Queries](https://firebase.google.com/docs/firestore/query-data)
-- [React Navigation](https://reactnavigation.org/docs/getting-started)
-
----
-
-## 📊 Stats
-
-```
-Lines of Code:     ~1,228
-Screens:           7
-Components:        20+
-Collections:       2
-Features:          15+
-Documentation:     6 guides
-Status:            Production Ready ✅
-```
-
----
-
-## 🎉 Getting Started
-
-### New to the Project?
-1. **Read**: [QUICK_START.md](QUICK_START.md) (2 min)
-2. **Install**: `npm install` (1 min)
-3. **Run**: `npm start` (1 min)
-4. **Test**: Create account & use app (5 min)
-
-### Want Details?
-- Full guide: [COMPLETE_DOCUMENTATION.md](COMPLETE_DOCUMENTATION.md)
-- Architecture: [ARCHITECTURE.md](ARCHITECTURE.md)
-- Testing: [TESTING_GUIDE.md](TESTING_GUIDE.md)
-
----
-
-## 📄 License
-
-MIT License - Feel free to use and modify for educational purposes.
-
----
-
-## 👨‍💻 Contributing
-
-This is a learning project. Feel free to:
-- ✅ Use as educational template
-- ✅ Modify and customize
-- ✅ Deploy to your institution
-- ✅ Extend with new features
-
----
-
-## 🙏 Thanks
-
-Built with:
-- ❤️ React Native + Expo
-- 🔥 Firebase
-- 🧭 React Navigation
-- 🎨 Material Design Icons
-
----
-
-## 📞 Questions?
-
-Check the documentation files first - they cover most topics!
-
-**Last Updated**: 2024  
-**Version**: 1.0.0  
-**Status**: ✅ Production Ready
-
----
-
-**Ready to get started?** 👉 [QUICK_START.md](QUICK_START.md)
-
-```
-npm start
-```
-
-🚀 Happy coding!
+### Rôles
+- **Étudiant**: Déclare ses propres absences
+- **Professeur**: Déclare ses propres absences + peut voir les absences déclarées
+- **Admin**: Gestion complète des utilisateurs et absences
