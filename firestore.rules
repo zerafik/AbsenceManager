@@ -1,0 +1,54 @@
+// Firestore Security Rules
+// À copier dans Firebase Console > Firestore > Rules
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Règles pour la collection 'users'
+    match /users/{userId} {
+      // L'utilisateur peut lire son propre profil
+      allow read: if request.auth.uid == userId;
+      
+      // L'utilisateur peut créer son profil lors de l'inscription
+      allow create: if request.auth.uid == userId && 
+                       request.resource.data.role in ['student', 'prof', 'admin'];
+      
+      // L'utilisateur peut mettre à jour son profil
+      allow update: if request.auth.uid == userId;
+      
+      // Seul un admin peut supprimer un profil
+      allow delete: if get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+    
+    // Règles pour la collection 'absences'
+    match /absences/{absenceId} {
+      // Tous les utilisateurs connectés peuvent lire les absences
+      allow read: if request.auth != null;
+      
+      // Un étudiant peut créer sa propre absence
+      allow create: if request.auth.uid == request.resource.data.userId &&
+                       get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'student';
+      
+      // Un professeur ou admin peut mettre à jour une absence
+      allow update: if get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['prof', 'admin'];
+      
+      // Seul un admin peut supprimer une absence
+      allow delete: if get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+    
+    // Règles pour la collection 'classes'
+    match /classes/{classId} {
+      // Tous les utilisateurs connectés peuvent lire les classes
+      allow read: if request.auth != null;
+      
+      // Seul un admin peut créer, modifier ou supprimer une classe
+      allow create, update, delete: if get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+    
+    // Refuser accès par défaut
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
