@@ -20,13 +20,13 @@ export default function RegisterScreen({ navigation }) {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [fullName, setFullName] = useState("");
-  const [matricule, setMatricule] = useState("");
-  const [role, setRole] = useState("etudiant"); // Rôle par défaut
+  const [phoneNumber, setPhoneNumber] = useState("");
+  const [role, setRole] = useState("etudiant"); // Rôle par défaut (auto-assigné)
   const [isLoading, setIsLoading] = useState(false);
 
   const handleRegister = async () => {
     // Validation
-    if (!email.trim() || !password.trim() || !fullName.trim()) {
+    if (!email.trim() || !password.trim() || !fullName.trim() || !phoneNumber.trim()) {
       Alert.alert("Erreur", "Veuillez remplir tous les champs obligatoires");
       return;
     }
@@ -41,6 +41,11 @@ export default function RegisterScreen({ navigation }) {
       return;
     }
 
+    if (!/^[0-9+\-\s()]+$/.test(phoneNumber)) {
+      Alert.alert("Erreur", "Le numéro de téléphone n'est pas valide");
+      return;
+    }
+
     setIsLoading(true);
 
     try {
@@ -52,15 +57,15 @@ export default function RegisterScreen({ navigation }) {
       await setDoc(doc(db, "users", user.uid), {
         email: email,
         fullName: fullName.trim(),
-        matricule: matricule.trim(),
-        role: role, // 'etudiant', 'prof', ou 'admin'
+        phoneNumber: phoneNumber.trim(),
+        role: "etudiant", // Tous les nouveaux utilisateurs commencent comme étudiants
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
       });
 
       Alert.alert(
         "Succès",
-        `Compte ${role} créé avec succès !`,
+        "Compte créé avec succès ! Vous avez accès comme étudiant.",
         [{ text: "OK", onPress: () => navigation.goBack() }]
       );
     } catch (error) {
@@ -82,33 +87,6 @@ export default function RegisterScreen({ navigation }) {
       <ScrollView contentContainerStyle={styles.content}>
         <Text style={styles.title}>Créer un compte</Text>
 
-        {/* Rôle (pour les tests) */}
-        <View style={styles.formGroup}>
-          <Text style={styles.label}>Rôle (pour test)</Text>
-          <View style={styles.roleContainer}>
-            {["etudiant", "prof", "admin"].map((roleOption) => (
-              <TouchableOpacity
-                key={roleOption}
-                style={[
-                  styles.roleButton,
-                  role === roleOption && styles.roleButtonSelected
-                ]}
-                onPress={() => setRole(roleOption)}
-                disabled={isLoading}
-              >
-                <Text
-                  style={[
-                    styles.roleText,
-                    role === roleOption && styles.roleTextSelected
-                  ]}
-                >
-                  {roleOption}
-                </Text>
-              </TouchableOpacity>
-            ))}
-          </View>
-        </View>
-
         {/* Nom complet */}
         <TextInput
           style={styles.input}
@@ -129,12 +107,13 @@ export default function RegisterScreen({ navigation }) {
           editable={!isLoading}
         />
 
-        {/* Matricule (optionnel) */}
+        {/* Numéro de téléphone */}
         <TextInput
           style={styles.input}
-          placeholder="Matricule (optionnel)"
-          value={matricule}
-          onChangeText={setMatricule}
+          placeholder="Numéro de téléphone *"
+          value={phoneNumber}
+          onChangeText={setPhoneNumber}
+          keyboardType="phone-pad"
           editable={!isLoading}
         />
 
@@ -168,7 +147,7 @@ export default function RegisterScreen({ navigation }) {
             <ActivityIndicator color="white" />
           ) : (
             <Text style={styles.registerButtonText}>
-              S'inscrire en tant que {role}
+              S'inscrire
             </Text>
           )}
         </TouchableOpacity>
@@ -212,29 +191,6 @@ const styles = StyleSheet.create({
     fontWeight: "600",
     marginBottom: 8,
     color: "#333",
-  },
-  roleContainer: {
-    flexDirection: "row",
-    gap: 10,
-  },
-  roleButton: {
-    flex: 1,
-    padding: 12,
-    borderRadius: 8,
-    backgroundColor: "#f0f0f0",
-    alignItems: "center",
-  },
-  roleButtonSelected: {
-    backgroundColor: "#007AFF",
-  },
-  roleText: {
-    fontSize: 14,
-    color: "#666",
-    fontWeight: "500",
-  },
-  roleTextSelected: {
-    color: "white",
-    fontWeight: "bold",
   },
   input: {
     backgroundColor: "white",

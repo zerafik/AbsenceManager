@@ -100,6 +100,14 @@ export default function ProfileScreenV2({ navigation }) {
 
         <Card style={styles.infoCard}>
           <View style={styles.infoHeader}>
+            <MaterialIcons name="phone" size={20} color={COLORS.primary} />
+            <Text style={styles.infoTitle}>Téléphone</Text>
+          </View>
+          <Text style={styles.infoValue}>{userData?.phoneNumber || "Non renseigné"}</Text>
+        </Card>
+
+        <Card style={styles.infoCard}>
+          <View style={styles.infoHeader}>
             <MaterialIcons name="email" size={20} color={COLORS.primary} />
             <Text style={styles.infoTitle}>Email</Text>
           </View>

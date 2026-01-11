@@ -88,6 +88,11 @@ export default function MonProfilScreen({ navigation }) {
         </View>
 
         <View style={styles.infoItem}>
+          <Text style={styles.infoLabel}>Téléphone</Text>
+          <Text style={styles.infoValue}>{userData?.phoneNumber || "Non renseigné"}</Text>
+        </View>
+
+        <View style={styles.infoItem}>
           <Text style={styles.infoLabel}>Connexion active</Text>
           <Text style={[styles.infoValue, { color: "#4CAF50" }]}>Oui</Text>
         </View>

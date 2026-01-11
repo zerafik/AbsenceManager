@@ -41,7 +41,10 @@ export const AuthProvider = ({ children }) => {
             setLoading(false);
           },
           (error) => {
-            console.error("Erreur Firestore:", error);
+            // Ignorer l'erreur de permissions pendant la déconnexion
+            if (error.code !== "permission-denied") {
+              console.error("Erreur Firestore:", error);
+            }
             setUserData({ role: "etudiant", email: firebaseUser.email });
             setLoading(false);
           }
